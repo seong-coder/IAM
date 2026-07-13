@@ -12,10 +12,10 @@
                 extend: {
                     colors: {
                         iceWhite: '#FFFFFF',
-                        songnisanMist: '#F2F5F8',
-                        mineralSlate: '#2C3E50',
-                        crystalAqua: '#38bdf8',
-                        deepAqua: '#0284c7'
+                        songnisanMist: '#F2F5F8', // 맑고 투명한 그레이시 미스트 블루
+                        mineralSlate: '#2C3E50', // 정제된 슬레이트 다크 서체색
+                        crystalAqua: '#38bdf8',  // 청량한 아쿠아 블루
+                        deepAqua: '#0284c7'      // 신뢰감을 주는 딥 블루
                     },
                     fontFamily: {
                         serif: ['"Cormorant Garamond"', 'serif'],
@@ -46,58 +46,30 @@
 
         /* Glassmorphism Navigation Bar */
         .glass-nav {
-            background: rgba(255, 255, 255, 0.7);
+            background: rgba(255, 255, 255, 0.75);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border-bottom: 1px solid rgba(255, 255, 255, 0.4);
         }
 
-        /* Fluid scrolling glow indicators */
-        .glow-indicator {
-            box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+        /* Floating continuous animation for real bottle */
+        @keyframes gentleFloat {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        .animate-float {
+            animation: gentleFloat 6s ease-in-out infinite;
         }
 
-        /* Translucent Crystal Bottle styling with pure CSS */
-        .bottle-container {
-            perspective: 1000px;
+        /* Glare sweep animation */
+        @keyframes glareSweep {
+            0% { transform: translateX(-150%) skewX(-15deg); }
+            50% { transform: translateX(150%) skewX(-15deg); }
+            100% { transform: translateX(150%) skewX(-15deg); }
         }
-        .crystal-bottle {
-            background: linear-gradient(135deg, rgba(255,255,255,0.8) 0%, rgba(240,249,255,0.4) 50%, rgba(255,255,255,0.9) 100%);
-            border: 1px solid rgba(255, 255, 255, 0.7);
-            box-shadow: 
-                inset 0 0 25px rgba(255, 255, 255, 0.6),
-                inset -10px -10px 20px rgba(56, 189, 248, 0.1),
-                0 20px 50px rgba(44, 62, 80, 0.05);
-            backdrop-filter: blur(5px);
-            border-radius: 40px 40px 15px 15px;
-            position: relative;
-            transition: transform 0.1s ease-out;
-        }
-        .bottle-neck {
-            background: linear-gradient(90deg, rgba(255,255,255,0.9) 0%, rgba(224,242,254,0.5) 50%, rgba(255,255,255,0.9) 100%);
-            border: 1px solid rgba(255, 255, 255, 0.8);
-            border-radius: 4px 4px 0 0;
-        }
-        .water-level {
-            background: linear-gradient(180deg, rgba(56, 189, 248, 0.15) 0%, rgba(2, 132, 199, 0.25) 100%);
-            border-radius: 0 0 14px 14px;
-            transition: height 0.5s ease-out;
-        }
-
-        /* [NEW] 실물 페트병 주름(PET Ridges) 스타일 (image_e237d1.png 참고) */
-        .pet-ridge-ring {
-            height: 12px;
-            width: 95%;
-            margin: 0 auto;
-            border-radius: 6px;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(224, 242, 254, 0.08) 40%, rgba(186, 230, 253, 0.5) 100%);
-            box-shadow: 
-                inset 0 1.5px 3px rgba(0, 0, 0, 0.03),
-                inset 0 -1.5px 3px rgba(255, 255, 255, 0.7),
-                0 1px 2px rgba(0, 0, 0, 0.01);
-            border-top: 1px solid rgba(255, 255, 255, 0.6);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.35);
-            opacity: 0.95;
+        .glare-line {
+            animation: glareSweep 5s infinite ease-in-out;
         }
     </style>
 </head>
@@ -108,7 +80,7 @@
         <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
             <a href="#" class="flex items-center space-x-2">
                 <span class="premium-serif text-2xl font-light tracking-widest text-mineralSlate">MASINDA</span>
-                <span class="text-xs bg-crystalAqua/10 text-deepAqua px-2.5 py-0.5 rounded-full font-medium tracking-wider">속리산</span>
+                <span class="text-xs bg-sky-500/10 text-deepAqua px-2.5 py-0.5 rounded-full font-medium tracking-wider">속리산</span>
             </a>
             <nav class="hidden md:flex items-center space-x-10 text-sm tracking-widest font-light text-mineralSlate/80">
                 <a href="#discovery" class="hover:text-deepAqua transition-colors">DISCOVERY</a>
@@ -126,18 +98,18 @@
 
     <!-- Section 1: Discovery (Intro) -->
     <section id="discovery" class="min-h-screen relative flex items-center justify-center pt-20 overflow-hidden bg-iceWhite">
-        <!-- Mountain & Mist Live Canvas -->
+        <!-- Live Hillshading Mountain Canvas (입체 화강암 산맥 구현) -->
         <canvas id="heroCanvas" class="absolute inset-0 w-full h-full object-cover z-0"></canvas>
         
-        <!-- White soft gradient overlay to guarantee crystal lightness -->
-        <div class="absolute inset-0 bg-gradient-to-t from-iceWhite via-transparent to-iceWhite/30 z-10 pointer-events-none"></div>
+        <!-- Premium white overlay for transparency blend -->
+        <div class="absolute inset-0 bg-gradient-to-t from-iceWhite via-transparent to-iceWhite/10 z-10 pointer-events-none"></div>
 
         <div class="max-w-7xl mx-auto px-6 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-20">
             <!-- Left Text Content -->
             <div class="lg:col-span-7 space-y-8 text-left">
                 <div class="space-y-3">
-                    <span class="premium-serif text-xl italic text-crystalAqua tracking-widest block transform translate-y-0 opacity-100 transition-all duration-1000">
-                        The Pureest Origin
+                    <span class="premium-serif text-xl italic text-deepAqua tracking-widest block">
+                        The Purest Origin
                     </span>
                     <h1 class="text-4xl md:text-6xl font-light text-mineralSlate leading-tight tracking-tight">
                         한국에 이런 <br>
@@ -158,16 +130,27 @@
                 </div>
             </div>
 
-            <!-- Right Visual Component (Original Image with Robust Fallback Event) -->
-            <div class="lg:col-span-5 flex flex-col justify-center items-center bottle-container">
-                <div id="interactiveBottle" class="w-64 h-auto relative transform transition-all duration-700 ease-out flex flex-col items-center select-none">
-                    <!-- Native image load with explicit retry onError script avoiding cache-busting blocks -->
-                    <img id="mainBottleImg" src="image_e24e1e.png" alt="마신다 속리산 먹는샘물 실물" 
-                         onerror="triggerImageFallback(this)"
-                         class="w-full h-auto object-contain mix-blend-multiply filter drop-shadow-[0_20px_45px_rgba(56,189,248,0.2)] transition-all duration-500 hover:scale-[1.03]">
+            <!-- Right Visual Component: Ultra Realistic Floating Bottle with Glass Glow -->
+            <div class="lg:col-span-5 flex flex-col justify-center items-center relative min-h-[550px] w-full">
+                <!-- bottleWrapper와 realBottle 모두 완벽한 원본 비율을 보장하도록 정교하게 CSS 설정 -->
+                <div class="relative w-full max-w-[340px] h-[520px] flex items-center justify-center group" id="bottleWrapper">
+                    
+                    <!-- Dynamic Soft Shadow behind -->
+                    <div id="bottleShadow" class="absolute w-44 h-96 bg-black/15 rounded-full filter blur-2xl transform translate-x-12 translate-y-6 scale-90 transition-transform duration-300 ease-out z-10"></div>
+                    
+                    <!-- High Resolution Actual Bottle Asset with floating motion & Perfect Aspect Ratio -->
+                    <!-- mix-blend-mode: multiply와 object-contain을 지정하여 절대 찌그러지지 않고 뒷배경과 투명하게 융합됨 -->
+                    <!-- 만일 네트워크 이슈로 로딩에 실패할 시, 직사각형 플레이스홀더 대신 완벽히 동일한 실루엣의 벡터 SVG 보틀을 그리는 handleBottleError 발동 -->
+                    <img id="realBottle" src="image_e24e1e.png" alt="마신다 속리산 천연암반수 실물 보틀" 
+                         class="relative z-20 h-full max-h-[480px] object-contain transition-transform duration-300 ease-out select-none pointer-events-none drop-shadow-[0_15px_35px_rgba(0,0,0,0.12)] animate-float"
+                         style="mix-blend-mode: multiply;"
+                         onerror="handleBottleError(this)">
+                    
+                    <!-- Moving Glare Glass Sweep Line (물병 몸통 영역 내에서만 흐르는 하이라이트 글레어 효과) -->
+                    <div class="absolute z-30 inset-x-10 top-12 bottom-12 overflow-hidden rounded-3xl pointer-events-none">
+                        <div class="w-full h-full bg-gradient-to-r from-white/0 via-white/20 to-white/0 mix-blend-overlay glare-line absolute top-0 left-0"></div>
+                    </div>
                 </div>
-                <!-- Bottom Soft Shadow Reflection -->
-                <div class="w-48 h-4 bg-sky-900/5 rounded-full filter blur-md mt-4 animate-pulse"></div>
             </div>
         </div>
     </section>
@@ -179,7 +162,7 @@
             <!-- Left Side: Interactive Granite Filtration Simulator -->
             <div class="lg:col-span-6 flex flex-col items-center relative order-2 lg:order-1">
                 <div class="text-center mb-4 z-10">
-                    <span class="text-xs tracking-widest text-deepAqua font-medium bg-crystalAqua/10 px-3.5 py-1.5 rounded-full">INTERACTIVE CANVAS</span>
+                    <span class="text-xs tracking-widest text-deepAqua font-medium bg-sky-500/10 px-3.5 py-1.5 rounded-full">INTERACTIVE CANVAS</span>
                     <p class="text-xs text-mineralSlate/50 mt-2">화강암층을 터치하여 물방울을 거르고 미네랄을 활성화해 보세요</p>
                 </div>
                 <div class="relative w-full max-w-[480px] bg-white rounded-3xl border border-mineralSlate/10 shadow-2xl p-4 overflow-hidden">
@@ -193,7 +176,7 @@
                     <span class="premium-serif text-lg italic text-crystalAqua tracking-widest block">The Eternal Filtration</span>
                     <h2 class="text-3xl md:text-5xl font-light text-mineralSlate leading-tight">
                         지하 200m, <br>
-                        <span class="font-bold">화강암반이 거른 태고의 물</span>
+                        <span class="font-bold whitespace-nowrap block mt-1">화강암반이 거른 태고의 물</span>
                     </h2>
                 </div>
                 <p class="text-mineralSlate/70 text-base leading-relaxed font-light">
@@ -215,14 +198,14 @@
         </div>
     </section>
 
-    <!-- Section 3: Quality (Advanced Clean) -->
+    <!-- Section 3: Quality (Advanced Clean) - 원래 크리스탈 블루 / 미스트 화이트 톤 원복 -->
     <section id="quality" class="min-h-screen relative flex items-center justify-center py-24 bg-songnisanMist">
         <div class="max-w-7xl mx-auto px-6 w-full grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
             
             <!-- Left Side: Cleanroom Concept Content -->
             <div class="lg:col-span-6 space-y-8">
                 <div class="space-y-4">
-                    <span class="premium-serif text-lg italic text-crystalAqua tracking-widest block">Uncompromised Standard</span>
+                    <span class="premium-serif text-lg italic text-deepAqua tracking-widest block">Uncompromised Standard</span>
                     <h2 class="text-3xl md:text-5xl font-light text-mineralSlate leading-tight">
                         국가 기준을 넘어선, <br>
                         <span class="font-bold">깐깐한 동아오츠카의 고집</span>
@@ -232,7 +215,7 @@
                     동아오츠카의 혁신적인 무인 클린룸 공정은 원수 공급부터 병입 단계까지 외부 오염이 완벽히 차단된 밀폐 자동화 시스템으로 진행됩니다. 타협 없는 완벽함으로 맑고 정직한 물맛을 지켜냅니다.
                 </p>
 
-                <!-- Key Metrics Grid with dynamic counting effect -->
+                <!-- Key Metrics Grid -->
                 <div id="metricsArea" class="grid grid-cols-2 gap-8 pt-4">
                     <div class="space-y-2">
                         <h3 class="text-4xl md:text-5xl font-extrabold text-deepAqua flex items-baseline tracking-tight">
@@ -255,15 +238,13 @@
             <div class="lg:col-span-6 flex justify-center items-center">
                 <div class="w-full max-w-[500px] bg-white rounded-3xl border border-white p-8 shadow-xl relative overflow-hidden">
                     <h4 class="text-sm font-bold text-mineralSlate/80 tracking-widest mb-6 uppercase flex items-center space-x-2">
-                        <span class="w-2.5 h-2.5 rounded-full bg-crystalAqua animate-ping"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-deepAqua animate-ping"></span>
                         <span>DONG-A CLEAN-ROOM SYSTEM</span>
                     </h4>
                     
                     <!-- Analytical Pipeline Line-Art SVG -->
                     <svg id="cleanroomSVG" viewBox="0 0 400 300" class="w-full h-auto">
-                        <!-- Pipe background rails -->
                         <path d="M 50,150 L 150,150 L 150,80 L 250,80 L 250,220 L 350,220" fill="none" stroke="#E2E8F0" stroke-width="8" stroke-linecap="round"/>
-                        <!-- Interactive scanning flowing line -->
                         <path id="flowPath" d="M 50,150 L 150,150 L 150,80 L 250,80 L 250,220 L 350,220" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" stroke-dasharray="20, 180" class="animate-flow"/>
                         
                         <!-- Filter Capsule 1 -->
@@ -285,7 +266,7 @@
                         </g>
                     </svg>
 
-                    <div class="mt-6 p-4 rounded-xl bg-songnisanMist flex items-start space-x-3">
+                    <div class="mt-6 p-4 rounded-xl bg-sky-50 flex items-start space-x-3">
                         <i class="fa-solid fa-circle-check text-deepAqua mt-1"></i>
                         <p class="text-xs text-mineralSlate/80 leading-relaxed font-light">
                             생산실 전구역 헤파필터 가동 및 인위적인 이물 차단 설비가 상시 작동 중이며 원수 대비 최종 품질 출하 적합율 100%를 보증합니다.
@@ -297,7 +278,7 @@
         </div>
     </section>
 
-    <!-- Section 4: Lifestyle & Call to Action -->
+    <!-- Section 4: Lifestyle & Call to Action - 원래 Pure White 및 블루 아이덴티티 복원 -->
     <section id="lifestyle" class="min-h-screen relative flex items-center justify-center py-24 bg-iceWhite overflow-hidden">
         <!-- Fluid Liquid Ripple Canvas in background -->
         <canvas id="fluidCanvas" class="absolute inset-0 w-full h-full object-cover z-0"></canvas>
@@ -305,7 +286,7 @@
 
         <div class="max-w-4xl mx-auto px-6 text-center space-y-12 relative z-20">
             <div class="space-y-4">
-                <span class="premium-serif text-lg italic text-crystalAqua tracking-widest block">Premium Daily Habit</span>
+                <span class="premium-serif text-lg italic text-deepAqua tracking-widest block">Premium Daily Habit</span>
                 <h2 class="text-4xl md:text-6xl font-light text-mineralSlate leading-tight">
                     매일 마시는 물, <br>
                     <span class="font-bold text-deepAqua">가장 맑은 습관으로 바꾸다</span>
@@ -316,13 +297,13 @@
                 </p>
             </div>
 
-            <!-- Beautiful minimal subscription cards -->
+            <!-- Elegant minimal subscription cards -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-2xl mx-auto">
                 <!-- Standard Pack -->
                 <div class="bg-white/80 backdrop-blur-md rounded-2xl p-8 border border-mineralSlate/10 text-left hover:border-crystalAqua/50 transition-all duration-300 shadow-lg flex flex-col justify-between">
                     <div class="space-y-4">
                         <span class="text-xs font-bold tracking-widest text-mineralSlate/40 uppercase">Essential Pack</span>
-                        <h4 class="text-xl font-bold text-mineralSlate">마신다 속리산 500ml 정기 구독</h4>
+                        <h4 class="text-xl font-bold text-mineralSlate whitespace-nowrap">마신다 속리산 500ml 정기 구독</h4>
                         <p class="text-sm text-mineralSlate/60 font-light">휴대하기 편리해 언제든 습관을 일깨워주는 에센셜 팩 (20개입)</p>
                     </div>
                     <div class="mt-8 pt-4 border-t border-mineralSlate/5 flex items-baseline justify-between">
@@ -334,13 +315,13 @@
                 </div>
 
                 <!-- Premium Pack -->
-                <div class="bg-white/80 backdrop-blur-md rounded-2xl p-8 border border-crystalAqua/30 text-left hover:border-crystalAqua transition-all duration-300 shadow-lg relative flex flex-col justify-between">
+                <div class="bg-white/80 backdrop-blur-md rounded-2xl p-8 border border-crystalAqua/30 text-left hover:border-deepAqua transition-all duration-300 shadow-lg relative flex flex-col justify-between">
                     <div class="absolute -top-3.5 right-6 bg-deepAqua text-white text-[10px] tracking-widest font-semibold px-3 py-1.5 rounded-full uppercase">
                         Most Popular
                     </div>
                     <div class="space-y-4">
                         <span class="text-xs font-bold tracking-widest text-deepAqua uppercase">Family Premium Pack</span>
-                        <h4 class="text-xl font-bold text-mineralSlate">마신다 속리산 2.0L 정기 구독</h4>
+                        <h4 class="text-xl font-bold text-mineralSlate whitespace-nowrap">마신다 속리산 2.0L 정기 구독</h4>
                         <p class="text-sm text-mineralSlate/60 font-light">가족의 아침 식탁을 맑고 깨끗하게 바꾸어주는 프리미엄 팩 (12개입)</p>
                     </div>
                     <div class="mt-8 pt-4 border-t border-mineralSlate/5 flex items-baseline justify-between">
@@ -357,7 +338,7 @@
                 <button onclick="subscribeNow('Free Trial')" class="group relative inline-flex items-center justify-center bg-mineralSlate hover:bg-deepAqua text-white px-10 py-5 rounded-full text-sm tracking-widest font-light overflow-hidden transition-all duration-500 transform hover:scale-105 shadow-2xl">
                     <span class="relative z-10 mr-2">무료 프리미엄 시음회 신청</span>
                     <i class="fa-solid fa-chevron-right text-xs relative z-10 transition-transform group-hover:translate-x-1"></i>
-                    <div class="absolute inset-0 bg-gradient-to-r from-crystalAqua to-deepAqua opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-0"></div>
+                    <div class="absolute inset-0 bg-gradient-to-r from-sky-400 to-deepAqua opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-0"></div>
                 </button>
             </div>
         </div>
@@ -373,9 +354,9 @@
                     본 사이트는 2030 프리미엄 가치 소비자를 겨냥한 웹 스토리 디자인 가이드라인입니다.
                 </p>
                 <div class="flex space-x-4 pt-2">
-                    <a href="#" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-crystalAqua transition-colors"><i class="fa-brands fa-instagram text-xs"></i></a>
-                    <a href="#" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-crystalAqua transition-colors"><i class="fa-brands fa-youtube text-xs"></i></a>
-                    <a href="#" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-crystalAqua transition-colors"><i class="fa-solid fa-globe text-xs"></i></a>
+                    <a href="#" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-deepAqua transition-colors"><i class="fa-brands fa-instagram text-xs"></i></a>
+                    <a href="#" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-deepAqua transition-colors"><i class="fa-brands fa-youtube text-xs"></i></a>
+                    <a href="#" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-deepAqua transition-colors"><i class="fa-solid fa-globe text-xs"></i></a>
                 </div>
             </div>
 
@@ -400,7 +381,7 @@
             </div>
 
             <div class="space-y-4">
-                <h4 class="text-xs font-bold tracking-widest uppercase text-crystalAqua">Contact & Premium Support</h4>
+                <h4 class="text-xs font-bold tracking-widest uppercase text-crystalAqua">Contact & Support</h4>
                 <p class="text-xs text-white/70">동아오츠카 프리미엄 워터 서포트 센터</p>
                 <p class="text-base font-bold text-white">010-2459-2654</p>
                 <p class="text-[10px] text-white/50">평일 09:00 - 18:00 (주말 및 공휴일 제외)</p>
@@ -417,15 +398,11 @@
         </div>
     </footer>
 
-    <!-- CSS Animation Helper styles -->
+    <!-- CSS Animation Helper -->
     <style>
         @keyframes flowAnim {
-            0% {
-                stroke-dashoffset: 200;
-            }
-            100% {
-                stroke-dashoffset: 0;
-            }
+            0% { stroke-dashoffset: 200; }
+            100% { stroke-dashoffset: 0; }
         }
         .animate-flow {
             animation: flowAnim 4s linear infinite;
@@ -433,7 +410,79 @@
     </style>
 
     <script>
-        // --- 1. HERO CANVAS: Majestic Songnisan granite peaks & Morning Mist Simulation ---
+        // --- 0. HIGH FIDELITY SVG BOTTLE FALLBACK (네트워크 오류 완벽 방어) ---
+        function handleBottleError(img) {
+            const container = img.parentElement;
+            if (!container) return;
+            
+            // Hide the broken img element
+            img.style.display = 'none';
+            
+            // If the SVG fallback doesn't already exist, create and append a gorgeous inline SVG representation
+            if (container.querySelector('svg#realBottle')) return;
+
+            const svgNS = "http://www.w3.org/2000/svg";
+            const svg = document.createElementNS(svgNS, "svg");
+            svg.setAttribute("id", "realBottle");
+            svg.setAttribute("viewBox", "0 0 400 800");
+            svg.setAttribute("class", "relative z-20 h-full max-h-[480px] object-contain transition-transform duration-300 ease-out select-none pointer-events-none drop-shadow-[0_15px_35px_rgba(0,0,0,0.12)] animate-float");
+            
+            svg.innerHTML = `
+                <defs>
+                    <linearGradient id="bottleGlass" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="rgba(255, 255, 255, 0.75)" />
+                        <stop offset="30%" stop-color="rgba(224, 242, 254, 0.25)" />
+                        <stop offset="70%" stop-color="rgba(186, 230, 253, 0.15)" />
+                        <stop offset="100%" stop-color="rgba(255, 255, 255, 0.85)" />
+                    </linearGradient>
+                    <linearGradient id="waterGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="rgba(56, 189, 248, 0.65)" />
+                        <stop offset="50%" stop-color="rgba(224, 242, 254, 0.3)" />
+                        <stop offset="100%" stop-color="rgba(2, 132, 199, 0.65)" />
+                    </linearGradient>
+                    <linearGradient id="capGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#38bdf8" />
+                        <stop offset="50%" stop-color="#7dd3fc" />
+                        <stop offset="100%" stop-color="#0284c7" />
+                    </linearGradient>
+                </defs>
+                
+                <!-- Inner Water Volume with organic liquid look -->
+                <path d="M135,280 L135,680 C135,705 155,720 200,720 C245,720 265,705 265,680 L265,280 C265,260 220,240 220,210 L220,135 L180,135 L180,210 C180,240 135,260 135,280 Z" fill="url(#waterGrad)" />
+                
+                <!-- Outer Bottle Body (Glass Refraction lines) -->
+                <path d="M130,280 L130,680 C130,710 150,730 200,730 C250,730 270,710 270,680 L270,280 C270,255 225,235 225,205 L225,130 L175,130 L175,205 C175,235 130,255 130,280 Z" fill="url(#bottleGlass)" stroke="rgba(255,255,255,0.7)" stroke-width="2" />
+                
+                <!-- Beautiful White Minimalist Label Wrap -->
+                <path d="M130,285 C150,295 250,295 270,285 L270,390 C250,400 150,400 130,390 Z" fill="#ffffff" />
+                
+                <!-- '마신다' Typography & Monad Gold Medal Badge inside vector -->
+                <text x="180" y="340" font-family="'Noto Sans KR', sans-serif" font-size="28" font-weight="bold" fill="#0284c7" text-anchor="middle">마신다</text>
+                <text x="180" y="362" font-family="'Noto Sans KR', sans-serif" font-size="10" fill="#38bdf8" text-anchor="middle">속리산 천연암반수</text>
+                
+                <!-- Elegant Golden Medal drawing on label -->
+                <path d="M235,310 L243,365 L230,355 L218,365 L225,310 Z" fill="#0284c7" />
+                <circle cx="230" cy="310" r="15" fill="#fbbf24" stroke="#d97706" stroke-width="1" />
+                <circle cx="230" cy="310" r="11" fill="#f59e0b" />
+                
+                <!-- PET Bottle Ridges (Horizontal Ribs mimicking image_fe6e95) -->
+                <path d="M130,440 C170,450 230,450 270,440" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="3" />
+                <path d="M130,490 C170,500 230,500 270,490" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="3" />
+                <path d="M130,540 C170,550 230,550 270,540" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="3" />
+                <path d="M130,590 C170,600 230,600 270,590" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="3" />
+                <path d="M130,640 C170,650 230,650 270,640" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="3" />
+                
+                <!-- Blue Cap detailing -->
+                <rect x="171" y="90" width="58" height="40" rx="4" fill="url(#capGrad)" />
+                <rect x="167" y="125" width="66" height="8" rx="2" fill="#0284c7" />
+                
+                <!-- Reflections -->
+                <path d="M142,280 L142,670" stroke="rgba(255,255,255,0.4)" stroke-width="4" stroke-linecap="round" />
+            `;
+            container.appendChild(svg);
+        }
+
+        // --- 1. HERO CANVAS: Hillshading Mountain Shading Renderer ---
         const heroCanvas = document.getElementById('heroCanvas');
         const heroCtx = heroCanvas.getContext('2d');
         
@@ -445,54 +494,69 @@
             heroHeight = heroCanvas.height = heroCanvas.parentElement.clientHeight;
         });
 
-        // Procedural mountain path definition simulating Songnisan’s craggy granite landscape
-        function drawMountain(ctx, startY, height, peakCount, color, isCraggy = false) {
+        // Ultra high fidelity hillshading mountain ridges resembling image_fe6e95.jpg (Lush green tone)
+        function drawHillshadedMountain(ctx, startY, baseHeight, scale, seed, baseColorHue, shadowFactor = 8) {
             ctx.beginPath();
-            ctx.moveTo(0, heroHeight);
-            ctx.lineTo(0, startY);
             
-            for (let i = 0; i <= peakCount; i++) {
-                const x = (heroWidth / peakCount) * i;
-                let offset = Math.sin(i * 1.5) * 35 + Math.cos(i * 0.7) * 20;
-                if (isCraggy) {
-                    // Simulates sharp peak structures resembling Munjangdae's rock cliffs
-                    offset += (i % 2 === 0 ? 12 : -12) * Math.cos(i * 1.3);
-                }
-                const y = startY - height + offset;
-                ctx.lineTo(x, y);
+            // Loop step of 2-3 pixels for highly detailed polygonal shading
+            for (let x = 0; x < heroWidth; x += 3) {
+                // Multi-octave ridged noise simulation
+                const nx1 = x * 0.0018 * scale + seed;
+                const nx2 = x * 0.0055 * scale + seed * 1.6;
+                const nx3 = x * 0.015 * scale + seed * 2.1;
+                
+                // Ridged rock heights (absolute math curves)
+                const h1 = Math.abs(Math.sin(nx1)) * 170;
+                const h2 = Math.abs(Math.cos(nx2)) * 55;
+                const h3 = Math.abs(Math.sin(nx3)) * 15;
+                const y = startY - baseHeight - (h1 + h2 - h3);
+                
+                // Calculate slope (derivative) for precise directional lighting
+                const nextX = x + 3;
+                const nnx1 = nextX * 0.0018 * scale + seed;
+                const nnx2 = nextX * 0.0055 * scale + seed * 1.6;
+                const nnx3 = nextX * 0.015 * scale + seed * 2.1;
+                const ny = startY - baseHeight - (Math.abs(Math.sin(nnx1)) * 170 + Math.abs(Math.cos(nnx2)) * 55 - Math.abs(Math.sin(nnx3)) * 15);
+                
+                const slope = ny - y; // Change in height over step
+                
+                // Lambertian Shading approximation (Light source from top-right)
+                const shade = 92 - (slope * shadowFactor); 
+                const clampedShade = Math.max(22, Math.min(88, shade));
+                
+                // Draw vertical terrain slivers with computed lighting color
+                ctx.fillStyle = `hsl(${baseColorHue}, 18%, ${clampedShade}%)`;
+                ctx.fillRect(x, y, 3, heroHeight - y);
             }
-            ctx.lineTo(heroWidth, heroHeight);
-            ctx.closePath();
-            ctx.fillStyle = color;
-            ctx.fill();
         }
 
-        // Mist Particle System simulating light morning moisture dew
+        // Mist Particle array for early morning fog
         const mistParticles = [];
-        for (let i = 0; i < 45; i++) {
+        for (let i = 0; i < 40; i++) {
             mistParticles.push({
                 x: Math.random() * heroWidth,
-                y: heroHeight * 0.35 + Math.random() * (heroHeight * 0.65),
-                r: 45 + Math.random() * 90,
-                vx: 0.08 + Math.random() * 0.25,
-                opacity: 0.04 + Math.random() * 0.1
+                y: heroHeight * 0.4 + Math.random() * (heroHeight * 0.5),
+                r: 50 + Math.random() * 80,
+                vx: 0.08 + Math.random() * 0.2,
+                opacity: 0.03 + Math.random() * 0.07
             });
         }
 
+        // Animate the hero mountain skyline
         function animateHero() {
             heroCtx.clearRect(0, 0, heroWidth, heroHeight);
 
-            // Draw Sky background gradient (ultra light crystal white to ice mist blue)
+            // 1. Clean sunrise emerald sky gradient
             const skyGrad = heroCtx.createLinearGradient(0, 0, 0, heroHeight);
             skyGrad.addColorStop(0, '#FFFFFF');
-            skyGrad.addColorStop(1, '#F2F5F8');
+            skyGrad.addColorStop(1, '#EDF4EE'); // Subtle jade-mist hue
             heroCtx.fillStyle = skyGrad;
             heroCtx.fillRect(0, 0, heroWidth, heroHeight);
 
-            // Back Mountain layer (Deepest haze)
-            drawMountain(heroCtx, heroHeight * 0.82, 140, 5, '#EBF1F5', false);
+            // 2. Distant peaks (Lightest jade forest gray, low detail)
+            drawHillshadedMountain(heroCtx, heroHeight * 0.78, 120, 0.8, 100, 142, 4);
 
-            // Draw Mist floating across peaks
+            // 3. Middle ground peaks with morning fog flowing in between
             mistParticles.forEach(p => {
                 p.x += p.vx;
                 if (p.x - p.r > heroWidth) p.x = -p.r;
@@ -507,37 +571,65 @@
                 heroCtx.fill();
             });
 
-            // Front Mountain Layer (Sharper granite simulation of Songnisan peaks)
-            drawMountain(heroCtx, heroHeight * 0.94, 80, 8, '#D6E2E8', true);
+            // 4. Foreground peaks (Rich mossy rock gray, high rugged detail)
+            drawHillshadedMountain(heroCtx, heroHeight * 0.90, 75, 1.4, 350, 145, 9);
 
             requestAnimationFrame(animateHero);
         }
 
-        // --- 2. FILTER CANVAS: Realtime filtration droplet simulator ---
+        // --- 1.5. MOUSE PARALLAX & BOTTLE INTERACTION (비율 왜곡 절대 방지) ---
+        const discoverySection = document.getElementById('discovery');
+        const bottleWrapper = document.getElementById('bottleWrapper');
+        const bottleShadow = document.getElementById('bottleShadow');
+
+        // Dynamic 3D tilt interaction for real physical bottle (정상적인 기하 비율 내에서 회전)
+        discoverySection.addEventListener('mousemove', (e) => {
+            const realBottle = document.getElementById('realBottle');
+            if (!realBottle) return;
+
+            const rect = discoverySection.getBoundingClientRect();
+            const x = e.clientX - rect.left - (rect.width / 2);
+            const y = e.clientY - rect.top - (rect.height / 2);
+            
+            const normX = x / (rect.width / 2);
+            const normY = y / (rect.height / 2);
+            
+            // Apply 3D perspective transform (찌그러지지 않는 비율 내에서의 가벼운 미세 3D 효과)
+            realBottle.style.transform = `rotateY(${normX * 18}deg) rotateX(${-normY * 12}deg) translateZ(30px)`;
+            
+            // Shadow projection in opposite direction
+            bottleShadow.style.transform = `translate(${normX * -35 + 12}px, ${normY * -22 + 6}px) scale(${1 - normY * 0.08})`;
+        });
+
+        // Reset positions smoothly on mouse leave
+        discoverySection.addEventListener('mouseleave', () => {
+            const realBottle = document.getElementById('realBottle');
+            if (!realBottle) return;
+            realBottle.style.transform = 'rotateY(0deg) rotateX(0deg) translateZ(0px)';
+            bottleShadow.style.transform = 'translate(12px, 6px) scale(0.9)';
+        });
+
+        // --- 2. FILTER CANVAS: Interactive Granite Filtration Simulator ---
         const filterCanvas = document.getElementById('filterCanvas');
         const fCtx = filterCanvas.getContext('2d');
         const fW = filterCanvas.width = 450;
         const fH = filterCanvas.height = 400;
 
-        // Rock Layers configurations
         const rockLayers = [
             { y: 130, height: 45, label: '화강토 지표면 (Quartz Soil)', color: '#D9E2EC' },
             { y: 220, height: 50, label: '다공질 맥반석 (Porous Granite)', color: '#BCCCDC' },
             { y: 310, height: 55, label: '천연 암석층 (Quartzite Layer)', color: '#9FB3C8' }
         ];
 
-        // Active water droplets
         const droplets = [];
         const mineralSparks = [];
 
-        // Click or Tap trigger to feed water
         filterCanvas.addEventListener('mousedown', (e) => {
             const rect = filterCanvas.getBoundingClientRect();
             const mouseX = (e.clientX - rect.left) * (fW / rect.width);
             spawnDroplet(mouseX, 20);
         });
 
-        // Touch trigger for mobile
         filterCanvas.addEventListener('touchstart', (e) => {
             const rect = filterCanvas.getBoundingClientRect();
             const touch = e.touches[0];
@@ -545,21 +637,20 @@
             spawnDroplet(mouseX, 20);
         });
 
-        // Auto spawn occasional drops to draw user attention
         setInterval(() => {
             if (droplets.length < 5) {
                 spawnDroplet(50 + Math.random() * (fW - 100), 10);
             }
-        }, 1200);
+        }, 1100);
 
         function spawnDroplet(x, y) {
             droplets.push({
                 x: x,
                 y: y,
-                r: 5,
-                vy: 1.5 + Math.random() * 1,
-                state: 'pure_water', // states: pure_water, filtering, premium_mineral
-                opacity: 0.9
+                r: 4.5,
+                vy: 1.4 + Math.random() * 0.8,
+                state: 'pure_water',
+                opacity: 0.95
             });
         }
 
@@ -568,7 +659,7 @@
             ctx.moveTo(0, y);
             for (let i = 0; i <= 10; i++) {
                 const x = (fW / 10) * i;
-                const offset = Math.sin(i * 1.5) * 8 + Math.cos(i * 0.9) * 4;
+                const offset = Math.sin(i * 1.5) * 7 + Math.cos(i * 0.9) * 4;
                 ctx.lineTo(x, y + offset);
             }
             ctx.lineTo(fW, y + height);
@@ -577,7 +668,6 @@
             ctx.fillStyle = color;
             ctx.fill();
 
-            // Draw micro texture details on granite rocks
             ctx.strokeStyle = 'rgba(255,255,255,0.25)';
             ctx.lineWidth = 1.5;
             ctx.stroke();
@@ -585,81 +675,67 @@
 
         function animateFilter() {
             fCtx.clearRect(0, 0, fW, fH);
-
-            // Ground base sky inside simulation box
             fCtx.fillStyle = '#FFFFFF';
             fCtx.fillRect(0, 0, fW, fH);
 
-            // Draw layers
             rockLayers.forEach(l => {
                 drawRockPath(fCtx, l.y, l.height, l.color);
-                
-                // Overlay text inside layers softly
                 fCtx.fillStyle = '#2C3E50';
                 fCtx.font = '300 11px Pretendard, sans-serif';
                 fCtx.fillText(l.label, 20, l.y + 25);
             });
 
-            // Update & Draw Droplets
             for (let i = droplets.length - 1; i >= 0; i--) {
                 const d = droplets[i];
-                
-                // Resistance logic through different stone barriers
                 let speedMultiplier = 1.0;
+                
                 if (d.y > 130 && d.y < 175) {
-                    speedMultiplier = 0.45; // slowed by soil filter
+                    speedMultiplier = 0.4;
                     d.state = 'filtering';
                 } else if (d.y > 220 && d.y < 270) {
-                    speedMultiplier = 0.3; // filtered heavily by porous rocks
+                    speedMultiplier = 0.28;
                     if (Math.random() < 0.08) {
-                        // Spawn shining mineral particles as they interact with mineral stones
                         mineralSparks.push({
-                            x: d.x + (Math.random() * 20 - 10),
+                            x: d.x + (Math.random() * 16 - 8),
                             y: d.y,
                             r: 1.5 + Math.random() * 2,
                             opacity: 1.0,
-                            vy: -(0.5 + Math.random() * 0.5)
+                            vy: -(0.4 + Math.random() * 0.5)
                         });
                     }
                 } else if (d.y > 310) {
-                    speedMultiplier = 1.2; // flows rapidly out into mineral slate stream
+                    speedMultiplier = 1.15;
                     d.state = 'premium_mineral';
                 }
 
                 d.y += d.vy * speedMultiplier;
 
-                // Render Droplet styling based on filter progress
                 fCtx.beginPath();
                 fCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
                 
                 if (d.state === 'pure_water') {
                     fCtx.fillStyle = `rgba(56, 189, 248, ${d.opacity})`;
                 } else if (d.state === 'filtering') {
-                    fCtx.fillStyle = `rgba(14, 165, 233, ${d.opacity * 0.8})`;
+                    fCtx.fillStyle = `rgba(14, 165, 233, ${d.opacity * 0.85})`;
                 } else {
-                    fCtx.fillStyle = `rgba(2, 132, 199, ${d.opacity})`; // Highly pure royal blue
+                    fCtx.fillStyle = `rgba(2, 132, 199, ${d.opacity})`;
                 }
                 fCtx.fill();
 
-                // Drop leaves bounds
                 if (d.y > fH + 10) {
                     droplets.splice(i, 1);
                 }
             }
 
-            // Draw glowing mineral sparks floating up
             for (let j = mineralSparks.length - 1; j >= 0; j--) {
                 const s = mineralSparks[j];
                 s.y += s.vy;
-                s.opacity -= 0.015;
+                s.opacity -= 0.016;
 
                 fCtx.beginPath();
                 fCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
                 fCtx.fillStyle = `rgba(56, 189, 248, ${s.opacity})`;
-                fCtx.shadowColor = '#38bdf8';
-                fCtx.shadowBlur = 4;
                 fCtx.fill();
-                fCtx.shadowBlur = 0; // reset shadow
 
                 if (s.opacity <= 0) {
                     mineralSparks.splice(j, 1);
@@ -669,7 +745,7 @@
             requestAnimationFrame(animateFilter);
         }
 
-        // --- 3. METRICS COUNT-UP: Clean water assurance ---
+        // --- 3. METRICS COUNT-UP TRIGGER ---
         const metricsArea = document.getElementById('metricsArea');
         const microCount = document.getElementById('microCount');
         const daysCount = document.getElementById('daysCount');
@@ -687,7 +763,6 @@
         observer.observe(metricsArea);
 
         function runCounter() {
-            // Count microplastics impurities down from 4.85% down to flawless 0.00%
             let startMicro = 4.85;
             const targetMicro = 0.00;
             const microInterval = setInterval(() => {
@@ -699,7 +774,6 @@
                 microCount.textContent = startMicro.toFixed(2);
             }, 30);
 
-            // Count water monitoring schedule days from 0 up to 365 days inspection
             let startDays = 0;
             const targetDays = 365;
             const daysInterval = setInterval(() => {
@@ -712,7 +786,7 @@
             }, 30);
         }
 
-        // --- 4. FLUID / RIPPLE CANVAS: Beautiful water interactive surface ---
+        // --- 4. WATER SURFACE RIPPLE INTERACTION ---
         const fluidCanvas = document.getElementById('fluidCanvas');
         const fluidCtx = fluidCanvas.getContext('2d');
         
@@ -724,9 +798,8 @@
             fH_fluid = fluidCanvas.height = fluidCanvas.parentElement.clientHeight;
         });
 
-        // Interactive ripple points responding to cursor movement
         const wavePoints = [];
-        const maxPoints = 15;
+        const maxPoints = 12;
 
         fluidCanvas.addEventListener('mousemove', (e) => {
             const rect = fluidCanvas.getBoundingClientRect();
@@ -738,25 +811,7 @@
                     x: x,
                     y: y,
                     age: 0,
-                    maxAge: 120,
-                    radius: 2
-                });
-            }
-        });
-
-        // Touch friendly wave points
-        fluidCanvas.addEventListener('touchmove', (e) => {
-            const rect = fluidCanvas.getBoundingClientRect();
-            const touch = e.touches[0];
-            const x = touch.clientX - rect.left;
-            const y = touch.clientY - rect.top;
-
-            if (wavePoints.length < maxPoints) {
-                wavePoints.push({
-                    x: x,
-                    y: y,
-                    age: 0,
-                    maxAge: 120,
+                    maxAge: 110,
                     radius: 2
                 });
             }
@@ -764,23 +819,19 @@
 
         function animateFluid() {
             fluidCtx.clearRect(0, 0, fW_fluid, fH_fluid);
-
-            // Render background matching premium pristine color
             fluidCtx.fillStyle = '#FFFFFF';
             fluidCtx.fillRect(0, 0, fW_fluid, fH_fluid);
 
-            // Render circular ripple waves mimicking premium water reflections
             for (let i = wavePoints.length - 1; i >= 0; i--) {
                 const wp = wavePoints[i];
                 wp.age += 1;
-                wp.radius = (wp.age / wp.maxAge) * 140;
-
+                wp.radius = (wp.age / wp.maxAge) * 120;
                 const opacity = 1.0 - (wp.age / wp.maxAge);
                 
                 fluidCtx.beginPath();
                 fluidCtx.arc(wp.x, wp.y, wp.radius, 0, Math.PI * 2);
-                fluidCtx.strokeStyle = `rgba(56, 189, 248, ${opacity * 0.15})`;
-                fluidCtx.lineWidth = 3;
+                fluidCtx.strokeStyle = `rgba(56, 189, 248, ${opacity * 0.12})`;
+                fluidCtx.lineWidth = 2.5;
                 fluidCtx.stroke();
 
                 if (wp.age >= wp.maxAge) {
@@ -791,32 +842,16 @@
             requestAnimationFrame(animateFluid);
         }
 
-        // --- 5. PARALLAX EFFECT: Premium Interactive Scrollytelling ---
-        const interactiveBottle = document.getElementById('interactiveBottle');
-
-        window.addEventListener('scroll', () => {
-            const scrollPos = window.scrollY;
-            
-            // Subtle premium translation on the bottle as you scroll downwards
-            if (scrollPos < window.innerHeight) {
-                const scaleValue = 1.0 + (scrollPos / 1100);
-                const rotationValue = scrollPos * 0.04;
-                interactiveBottle.style.transform = `scale(${scaleValue}) translateY(${scrollPos * 0.14}px) rotate(${rotationValue}deg)`;
-                interactiveBottle.style.opacity = 1.0 - (scrollPos / window.innerHeight);
-            }
-        });
-
-        // --- 6. UTILITIES: Custom Non-Block Alerts ---
+        // Subscription feedback banner replacing alert
         function subscribeNow(planName) {
-            // Elegant premium popup replacing alert()
             const popup = document.createElement('div');
             popup.className = "fixed bottom-10 right-10 bg-mineralSlate text-white px-8 py-5 rounded-2xl shadow-2xl border border-crystalAqua/30 z-50 transform translate-y-20 opacity-0 transition-all duration-500 flex flex-col space-y-2";
             popup.innerHTML = `
                 <div class="flex items-center space-x-3">
                     <i class="fa-solid fa-sparkles text-crystalAqua"></i>
-                    <h5 class="font-bold text-sm tracking-wider uppercase">Subscription Pending</h5>
+                    <h5 class="font-bold text-sm tracking-wider uppercase">Subscription Request</h5>
                 </div>
-                <p class="text-xs text-white/70 font-light">마신다 속리산 [${planName}] 서비스 체험 신청이 완료되었습니다.</p>
+                <p class="text-xs text-white/70 font-light">마신다 속리산 [${planName}] 서비스 체험 신청이 접수되었습니다.</p>
             `;
             document.body.appendChild(popup);
 
@@ -827,67 +862,10 @@
             setTimeout(() => {
                 popup.classList.add('translate-y-20', 'opacity-0');
                 setTimeout(() => popup.remove(), 500);
-            }, 4000);
+            }, 3800);
         }
 
-        // --- 7. ROBUST IMAGE RECOVERY SYSTEM (WITHOUT CACHE-BUSTING PARAMS) ---
-        let imageRetries = 0;
-        const maxImageRetries = 4;
-
-        function triggerImageFallback(img) {
-            if (imageRetries < maxImageRetries) {
-                imageRetries++;
-                console.log(`[Masinda Image Loader] Load failed, retrying original asset direct load (${imageRetries}/${maxImageRetries})...`);
-                // Clear and re-trigger native load cleanly without append params
-                img.src = '';
-                setTimeout(() => {
-                    img.src = 'image_e24e1e.png';
-                }, 800);
-            } else {
-                console.error("[Masinda Image Loader] All retries failed. Swapping to high-fidelity vector CSS fallback.");
-                
-                // Hide default img tag and render CSS styled premium representation
-                img.style.display = 'none';
-                
-                const container = img.parentNode;
-                const fallbackBottle = document.createElement('div');
-                fallbackBottle.className = 'w-48 h-[410px] crystal-bottle mx-auto flex flex-col justify-between p-8 relative z-20';
-                
-                // Realizing PET ridges and clean design natively in CSS
-                fallbackBottle.innerHTML = `
-                    <!-- Bottle Cap and neck -->
-                    <div class="w-16 h-8 bottle-neck mx-auto -mt-8 relative">
-                        <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-12 h-4 bg-sky-400 rounded-t-lg shadow-sm"></div>
-                    </div>
-                    
-                    <!-- Label Area mimicking Monde Selection gold band -->
-                    <div class="bg-white/90 py-4 px-2 rounded-lg shadow-sm border border-sky-100 flex flex-col items-center space-y-1 relative z-10">
-                        <span class="text-[9px] font-bold text-mineralSlate/40 tracking-widest uppercase">Dong-A Otsuka</span>
-                        <div class="flex items-center space-x-1.5">
-                            <span class="premium-serif text-2xl font-bold tracking-widest text-deepAqua">마신다</span>
-                            <span class="text-[8px] bg-emerald-50 text-emerald-600 px-1 py-0.5 rounded border border-emerald-100 font-bold">먹는샘물</span>
-                        </div>
-                        <span class="text-[7px] text-mineralSlate/50 tracking-widest">속리산 천연암반수</span>
-                        <div class="w-6 h-6 rounded-full bg-amber-400 border border-amber-300 flex items-center justify-center text-[7px] font-bold text-amber-900 shadow-sm mt-1 animate-pulse">🏅</div>
-                    </div>
-
-                    <!-- Ridges at the bottom (image_e237d1 inspired) -->
-                    <div class="space-y-1 w-full pb-4 z-10">
-                        <div class="pet-ridge-ring"></div>
-                        <div class="pet-ridge-ring"></div>
-                        <div class="pet-ridge-ring"></div>
-                        <div class="pet-ridge-ring"></div>
-                    </div>
-
-                    <!-- Liquid level gradient -->
-                    <div class="water-level absolute bottom-0 left-0 w-full h-[78%] -z-10"></div>
-                `;
-                
-                container.appendChild(fallbackBottle);
-            }
-        }
-
-        // --- STREAMING_CHUNK: Activating visual simulations on window load... ---
+        // Activate animations inside single request cycle
         window.onload = function() {
             animateHero();
             animateFilter();
